@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Learning Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .code {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Syntax highlighting */
+        .html-tag { color: #e34c26; }
+        .html-attr { color: #f9826c; }
+        .html-value { color: #6cb4ff; }
+        .css-selector { color: #a6e22e; }
+        .css-property { color: #66d9ef; }
+        .css-value { color: #ae81ff; }
+        .js-keyword { color: #f92672; }
+        .js-string { color: #e6db74; }
+        .js-number { color: #ae81ff; }
+        .js-comment { color: #75715e; }
+        
+        /* Animation for code blocks */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-code {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <img src="https://placehold.co/40x40" alt="WebDev Portal logo featuring a stylized letter W with code brackets" class="h-8 w-8">
+                    <span class="ml-2 text-xl font-bold text-indigo-600">WebDev Portal</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#html" class="text-gray-600 hover:text-indigo-600 transition">HTML</a>
+                    <a href="#css" class="text-gray-600 hover:text-indigo-600 transition">CSS</a>
+                    <a href="#javascript" class="text-gray-600 hover:text-indigo-600 transition">JavaScript</a>
+                    <a href="#resources" class="text-gray-600 hover:text-indigo-600 transition">Resources</a>
+                </div>
+                <button class="md:hidden focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="hero-title text-4xl md:text-5xl font-bold mb-6">Master Web Development Fundamentals</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Learn how to build modern websites with HTML, CSS, and JavaScript through interactive examples and comprehensive guides.</p>
+            <div id="feature-counter" class="flex justify-center space-x-8 text-center mb-10">
+                <div>
+                    <div class="text-3xl font-bold">3</div>
+                    <div class="text-sm opacity-80">Core Technologies</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold">50+</div>
+                    <div class="text-sm opacity-80">Code Examples</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold">24/7</div>
+                    <div class="text-sm opacity-80">Access Anywhere</div>
+                </div>
+            </div>
+            <img src="https://placehold.co/800x450" alt="Digital workspace showing multiple coding windows with HTML, CSS and JavaScript examples side by side" class="rounded-lg shadow-xl mx-auto animate-code">
+        </div>
+    </header>
+
+    <!-- HTML Section -->
+    <section id="html" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">HTML Fundamentals</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">What is HTML?</h3>
+                    <p class="mb-6">HTML (HyperText Markup Language) is the standard markup language for creating web pages. It provides the structure of a webpage by using elements represented by tags.</p>
+                    
+                    <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                        <span class="text-gray-400 text-sm block mb-2">Basic HTML Document Structure:</span>
+                        <pre class="text-gray-100 code"><code><span class="html-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="html-tag">&lt;html&gt;</span>
+<span class="html-tag">&lt;head&gt;</span>
+    <span class="html-tag">&lt;title&gt;</span>Page Title<span class="html-tag">&lt;/title&gt;</span>
+<span class="html-tag">&lt;/head&gt;</span>
+<span class="html-tag">&lt;body&gt;</span>
+    <span class="html-tag">&lt;h1&gt;</span>My First Heading<span class="html-tag">&lt;/h1&gt;</span>
+    <span class="html-tag">&lt;p&gt;</span>My first paragraph.<span class="html-tag">&lt;/p&gt;</span>
+<span class="html-tag">&lt;/body&gt;</span>
+<span class="html-tag">&lt;/html&gt;</span></code></pre>
+                    </div>
+                    
+                    <h4 class="font-medium mb-2">Common HTML Elements:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mb-6">
+                        <li><span class="font-semibold">&lt;div&gt;</span> - Content division</li>
+                        <li><span class="font-semibold">&lt;p&gt;</span> - Paragraph</li>
+                        <li><span class="font-semibold">&lt;a&gt;</span> - Hyperlink</li>
+                        <li><span class="font-semibold">&lt;img&gt;</span> - Image</li>
+                        <li><span class="font-semibold">&lt;ul&gt;/&lt;li&gt;</span> - Lists</li>
+                        <li><span class="font-semibold">&lt;form&gt;</span> - Input form</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                        <h3 class="text-xl font-semibold mb-4">Try It Yourself</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">HTML Input</label>
+                                <textarea id="html-input" class="w-full h-48 p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter your HTML code here..."><h1>Hello World!</h1>
+<p>This is a paragraph.</p></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Output Preview</label>
+                                <div id="html-output" class="h-48 p-3 border rounded-lg overflow-auto"></div>
+                            </div>
+                        </div>
+                        <button id="html-run" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Run Code</button>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">HTML5 Semantic Elements</h3>
+                        <p class="mb-4">HTML5 introduced semantic elements that clearly describe their meaning to both browser and developer.</p>
+                        <img src="https://placehold.co/600x300" alt="Diagram showing HTML5 semantic layout with header, nav, main, section, article, aside, and footer elements positioned visually" class="mb-4 rounded-lg mx-auto">
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><span class="font-semibold">&lt;header&gt;</span> - Introductory content</li>
+                            <li><span class="font-semibold">&lt;nav&gt;</span> - Navigation links</li>
+                            <li><span class="font-semibold">&lt;main&gt;</span> - Main content</li>
+                            <li><span class="font-semibold">&lt;section&gt;</span> - Thematic grouping</li>
+                            <li><span class="font-semibold">&lt;article&gt;</span> - Independent content</li>
+                            <li><span class="font-semibold">&lt;footer&gt;</span> - Footer section</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS Section -->
+    <section id="css" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">CSS Styling</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Introduction to CSS</h3>
+                    <p class="mb-6">CSS (Cascading Style Sheets) is used to style and layout web pages — for example, to alter the font, color, size, and spacing of your content, split it into multiple columns, or add animations and other decorative features.</p>
+                    
+                    <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                        <span class="text-gray-400 text-sm block mb-2">Basic CSS Example:</span>
+                        <pre class="text-gray-100 code"><code><span class="css-selector">body</span> {
+    <span class="css-property">font-family</span>: <span class="css-value">'Arial', sans-serif</span>;
+    <span class="css-property">background-color</span>: <span class="css-value">#f4f4f4</span>;
+    <span class="css-property">margin</span>: <span class="css-value">0</span>;
+}
+
+<span class="css-selector">h1</span> {
+    <span class="css-property">color</span>: <span class="css-value">#333</span>;
+    <span class="css-property">text-align</span>: <span class="css-value">center</span>;
+}</code></pre>
+                    </div>
+                    
+                    <h4 class="font-medium mb-2">CSS Selectors:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mb-6">
+                        <li><span class="font-semibold">Element</span> - <code class="bg-gray-100 px-1">div { }</code></li>
+                        <li><span class="font-semibold">Class</span> - <code class="bg-gray-100 px-1">.container { }</code></li>
+                        <li><span class="font-semibold">ID</span> - <code class="bg-gray-100 px-1">#main { }</code></li>
+                        <li><span class="font-semibold">Attribute</span> - <code class="bg-gray-100 px-1">input[type="text"] { }</code></li>
+                        <li><span class="font-semibold">Pseudo-class</span> - <code class="bg-gray-100 px-1">a:hover { }</code></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="p-6 bg-white rounded-lg border border-gray-200">
+                        <h3 class="text-xl font-semibold mb-4">CSS Playground</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">HTML</label>
+                                <textarea id="css-html-input" class="w-full h-32 p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"><div id="box">Hello CSS!</div></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">CSS</label>
+                                <textarea id="css-input" class="w-full h-32 p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">#box {
+    width: 150px;
+    height: 150px;
+    background: darkblue;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}</textarea>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Output Preview</label>
+                            <div id="css-output" class="p-4 border rounded-lg"></div>
+                        </div>
+                        <button id="css-run" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Run Code</button>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">CSS Flexbox & Grid</h3>
+                        <p class="mb-4">Modern layout techniques for responsive design:</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-medium mb-2">Flexbox</h4>
+                                <img src="https://placehold.co/300x200" alt="Visual representation of CSS Flexbox layout with arrows showing direction and alignment properties" class="mb-2 mx-auto">
+                                <pre class="text-xs rounded bg-gray-100 p-2"><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}</code></pre>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-medium mb-2">CSS Grid</h4>
+                                <img src="https://placehold.co/300x200" alt="Diagram showing CSS Grid layout with rows and columns intersecting to form a layout grid" class="mb-2 mx-auto">
+                                <pre class="text-xs rounded bg-gray-100 p-2"><code>.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">JavaScript Programming</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">JavaScript Basics</h3>
+                    <p class="mb-6">JavaScript is a programming language that enables interactive web pages. It is used to create dynamic content, control multimedia, animate images, and much more.</p>
+                    
+                    <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                        <span class="text-gray-400 text-sm block mb-2">Simple JavaScript Example:</span>
+                        <pre class="text-gray-100 code"><code><span class="js-comment">// Get element and change its content</span>
+<span class="js-keyword">let</span> heading <span class="js-keyword">=</span> <span class="js-keyword">document</span>.<span class="js-keyword">getElementById</span>(<span class="js-string">'myHeading'</span>);
+heading.<span class="js-keyword">textContent</span> <span class="js-keyword">=</span> <span class="js-string">'Updated with JavaScript!'</span>;
+
+<span class="js-comment">// Event listener example</span>
+<span class="js-keyword">document</span>.<span class="js-keyword">getElementById</span>(<span class="js-string">'myButton'</span>).<span class="js-keyword">addEventListener</span>(<span class="js-string">'click'</span>, <span class="js-keyword">function</span>(
+    <span class="js-keyword">alert</span>(<span class="js-string">'Button clicked!'</span>);
+}</code></pre>
+                    </div>
+                    
+                    <h4 class="font-medium mb-2">JavaScript Fundamentals:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mb-6">
+                        <li><span class="font-semibold">Variables</span> - <code class="bg-gray-100 px-1">let, const, var</code></li>
+                        <li><span class="font-semibold">Data Types</span> - <code class="bg-gray-100 px-1">String, Number, Boolean, Object, etc.</code></li>
+                        <li><span class="font-semibold">Functions</span> - <code class="bg-gray-100 px-1">function myFunc() { }</code></li>
+                        <li><span class="font-semibold">Conditionals</span> - <code class="bg-gray-100 px-1">if/else, switch</code></li>
+                        <li><span class="font-semibold">Loops</span> - <code class="bg-gray-100 px-1">for, while, for...of</code></li>
+                    </ul>
+                    
+                    <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-100">
+                        <h4 class="font-medium text-indigo-800 mb-2">DOM Manipulation</h4>
+                        <p class="text-indigo-700 mb-2">JavaScript can access and manipulate the Document Object Model (DOM), which represents the page structure.</p>
+                        <pre class="text-xs rounded bg-gray-100 p-2"><code>// Change content
+document.getElementById('demo').innerHTML = 'New content';
+
+// Change style
+document.getElementById('demo').style.color = 'red';
+
+// Create new element
+let para = document.createElement('p');
+para.textContent = 'New paragraph';
+document.body.appendChild(para);</code></pre>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                        <h3 class="text-xl font-semibold mb-4">JavaScript Editor</h3>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">HTML</label>
+                            <textarea id="js-html-input" class="w-full h-24 p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"><button id="js-btn">Click Me</button>
+<p id="js-output">JavaScript results will appear here</p></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">JavaScript</label>
+                            <textarea id="js-input" class="w-full h-32 p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">// Get button element
+const btn = document.getElementById('js-btn');
+
+// Add click event listener
+btn.addEventListener('click', function() {
+    // Change output text
+    document.getElementById('js-output').textContent = 
+        'Button was clicked at: ' + new Date().toLocaleTimeString();
+    
+    // Change button color
+    this.style.backgroundColor = 'indigo';
+    this.style.color = 'white';
+});</textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Output Preview</label>
+                            <div id="js-html-output" class="p-4 border rounded-lg mb-2"></div>
+                        </div>
+                        <button id="js-run" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Run Code</button>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">Modern JavaScript Features</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-medium mb-2">Arrow Functions</h4>
+                                <pre class="text-xs rounded bg-gray-100 p-2"><code>// Traditional function
+function add(a, b) {
+    return a + b;
+}
+
+// Arrow function
+const add = (a, b) => a + b;</code></pre>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-medium mb-2">Template Literals</h4>
+                                <pre class="text-xs rounded bg-gray-100 p-2"><code>const name = 'John';
+const greeting = `Hello ${name}, welcome back!`;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">Learning Resources</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x300" alt="HTML5 reference book with colorful examples displayed on wood background" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">HTML References</h3>
+                        <ul class="space-y-1">
+                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" class="text-indigo-600 hover:underline">MDN HTML Docs</a></li>
+                            <li><a href="https://html.spec.whatwg.org/" class="text-indigo-600 hover:underline">HTML Living Standard</a></li>
+                            <li><a href="https://html.com/" class="text-indigo-600 hover:underline">HTML.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x300" alt="Desktop setup with CSS tutorial on screen and notes beside keyboard" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">CSS References</h3>
+                        <ul class="space-y-1">
+                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" class="text-indigo-600 hover:underline">MDN CSS Docs</a></li>
+                            <li><a href="https://css-tricks.com/" class="text-indigo-600 hover:underline">CSS-Tricks</a></li>
+                            <li><a href="https://web.dev/learn/css/" class="text-indigo-600 hover:underline">Learn CSS</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://placehold.co/600x300" alt="JavaScript code editor with colorful syntax highlighting on dark background" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">JavaScript References</h3>
+                        <ul class="space-y-1">
+                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" class="text-indigo-600 hover:underline">MDN JavaScript Docs</a></li>
+                            <li><a href="https://javascript.info/" class="text-indigo-600 hover:underline">The Modern JavaScript Tutorial</a></li>
+                            <li><a href="https://eloquentjavascript.net/" class="text-indigo-600 hover:underline">Eloquent JavaScript</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl p-8 text-center">
+                <h3 class="text-2xl font-bold mb-4">Ready to build your first website?</h3>
+                <p class="max-w-2xl mx-auto mb-6">Now that you've learned the basics of HTML, CSS, and JavaScript, it's time to put your knowledge into practice by creating your own website!</p>
+                <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition inline-flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    Start Coding Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">WebDev Portal</h3>
+                    <p>Your comprehensive guide to learning web development from scratch and mastering the core technologies of the web.</p>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#html" class="hover:text-white transition">HTML Guide</a></li>
+                        <li><a href="#css" class="hover:text-white transition">CSS Guide</a></li>
+                        <li><a href="#javascript" class="hover:text-white transition">JavaScript Guide</a></li>
+                        <li><a href="#resources" class="hover:text-white transition">Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-indigo-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-indigo-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-indigo-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                <p>&copy; 2023 WebDev Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // HTML Preview functionality
+        document.getElementById('html-run').addEventListener('click', function() {
+            const html = document.getElementById('html-input').value;
+            const preview = document.getElementById('html-output');
+            preview.innerHTML = html;
+        });
+        
+        // CSS Preview functionality
+        document.getElementById('css-run').addEventListener('click', function() {
+            const html = document.getElementById('css-html-input').value;
+            const css = document.getElementById('css-input').value;
+            const preview = document.getElementById('css-output');
+            
+            preview.innerHTML = html;
+            const style = document.createElement('style');
+            style.textContent = css;
+            preview.appendChild(style);
+        });
+        
+        // JavaScript Preview functionality
+        document.getElementById('js-run').addEventListener('click', function() {
+            const html = document.getElementById('js-html-input').value;
+            const js = document.getElementById('js-input').value;
+            const preview = document.getElementById('js-html-output');
+            
+            preview.innerHTML = html;
+            
+            // Execute the JS code
+            try {
+                // Create a function from the JS code and immediately execute it
+                new Function(js)();
+            } catch (error) {
+                console.error("JavaScript error:", error);
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'text-red-500 mt-2';
+                errorDiv.textContent = `Error: ${error.message}`;
+                preview.appendChild(errorDiv);
+            }
+        });
+        
+        // Initialize previews
+        document.getElementById('html-run').click();
+        document.getElementById('css-run').click();
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Mobile menu toggle functionality would go here
+    </script>
+</body>
+</html>
+
